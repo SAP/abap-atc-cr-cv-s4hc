@@ -3,6 +3,7 @@ import { useI18nBundle } from '@ui5/webcomponents-react-base';
 import { RefObject, useContext, useRef } from "react";
 import { useSearchParams } from "react-router-dom";
 import { BundleID } from "..";
+import { useUpdateSearchParams } from "../hooks/useUpdateSearchParams";
 import { DataContext } from "../providers/DataProvider";
 
 export default function PageBar({ themeRef }: {
@@ -11,9 +12,10 @@ export default function PageBar({ themeRef }: {
     const i18nBundle = useI18nBundle(BundleID);
 
     const { fileContent: value } = useContext(DataContext);
-    const [ query, setQuery ] = useSearchParams();
+    const [ query ] = useSearchParams();
+    const updateQuery = useUpdateSearchParams();
 
-    const timeOutRef = useRef<NodeJS.Timeout>();
+    const timeOutRef = useRef<ReturnType<typeof setTimeout>>(undefined);
     const searchQuery = query.get("q");
 
     const callThemePopover: ShellBarItemPropTypes["onClick"] = function(event) {
@@ -27,17 +29,14 @@ export default function PageBar({ themeRef }: {
     const handleSearchChange: InputPropTypes["onInput"] = function (event) {
         const value = event.target.value;
 
-        if (value) {
-            clearTimeout(timeOutRef.current);
+        clearTimeout(timeOutRef.current);
 
+        if (value) {
             timeOutRef.current = setTimeout(() => {
-                query.set("q", value)
-                setQuery(query)
+                updateQuery(params => params.set("q", value));
             }, 250);
         } else {
-            clearTimeout(timeOutRef.current);
-            query.delete("q");
-            setQuery(query)
+            updateQuery(params => params.delete("q"));
         }
     }
 

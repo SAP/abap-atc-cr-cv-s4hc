@@ -1,5 +1,6 @@
 import { Context, Dispatch, PropsWithChildren, SetStateAction, createContext, useContext, useEffect, useState } from "react";
-import { SetURLSearchParams, useSearchParams } from "react-router-dom";
+import { useSearchParams } from "react-router-dom";
+import { SearchParamsUpdater, useUpdateSearchParams } from "../hooks/useUpdateSearchParams";
 import { DataContext, ElementState, ObjectElement, State, States } from "./DataProvider";
 
 export type KeyValueStates = {
@@ -50,7 +51,7 @@ export function ExtrudeLabels(objectElements?: ObjectElement[]): string[] {
     return Array.from(new Set(objectElements?.flatMap(object => object.labels ?? [])))
 }
 
-export function HandleVersionFilter(key: string, filters: string[], setFilters: Dispatch<SetStateAction<string[]>>, values: string[], query: URLSearchParams, setQuery: SetURLSearchParams) {
+export function HandleVersionFilter(key: string, filters: string[], setFilters: Dispatch<SetStateAction<string[]>>, values: string[], updateQuery: SearchParamsUpdater) {
     const notYetInitialized = values.length === 0;
     if (notYetInitialized) {
         return
@@ -65,17 +66,13 @@ export function HandleVersionFilter(key: string, filters: string[], setFilters: 
     }
 
     const newValue = copyFilter.join(",");
-    if ((query.get(key) ?? "") !== newValue) {
+    updateQuery(params => {
         if (copyFilter.length === 0) {
-            query.delete(key);
+            params.delete(key);
         } else {
-            query.set(key, newValue)
+            params.set(key, newValue)
         }
-
-        setQuery(query);
-    }
-
-    setQuery(query);
+    });
 
     if (filters.length === copyFilter.length) return;
     setFilters(copyFilter);
@@ -84,7 +81,8 @@ export function HandleVersionFilter(key: string, filters: string[], setFilters: 
 export function FilterProvider({ children }: PropsWithChildren) {
     const { fileContent: value } = useContext(DataContext);
 
-    const [ query, setQuery ] = useSearchParams();
+    const [ query ] = useSearchParams();
+    const updateQuery = useUpdateSearchParams();
 
     const [ states, setStates ] = useState(ExtrudeObjectStates(value!));
     const [ stateFilter, setStateFilter ] = useState<string[]>(query.get("states")?.split(",") ?? []);
@@ -116,45 +114,40 @@ export function FilterProvider({ children }: PropsWithChildren) {
         stateFilter,
         setStateFilter,
         Object.keys(states),
-        query,
-        setQuery
-    ), [stateFilter, states, query, setQuery])
+        updateQuery
+    ), [stateFilter, states, updateQuery])
 
     useEffect(() =>  HandleVersionFilter(
         "objectTypes",
         objectTypesFilter,
         setObjectTypesFilter,
         objectTypes,
-        query,
-        setQuery
-    ), [objectTypesFilter, objectTypes, query, setQuery])
+        updateQuery
+    ), [objectTypesFilter, objectTypes, updateQuery])
 
     useEffect(() =>  HandleVersionFilter(
         "softwareComponents",
         softwareComponentsFilter,
         setSoftwareComponentsFilter,
         softwareComponents,
-        query,
-        setQuery
-    ), [softwareComponentsFilter, softwareComponents, query, setQuery])
+        updateQuery
+    ), [softwareComponentsFilter, softwareComponents, updateQuery])
 
     useEffect(() => HandleVersionFilter(
         "applicationComponents",
         applicationComponentsFilter,
         setApplicationComponentsFilter,
         applicationComponents,
-        query,
-        setQuery
-    ), [applicationComponentsFilter, applicationComponents, query, setQuery])
+        updateQuery
+    ), [applicationComponentsFilter, applicationComponents, updateQuery])
 
     useEffect(() =>  HandleVersionFilter(
         "labels",
         labelsFilter,
         setLabelsFilter,
         labels,
-        query,
-        setQuery
-    ), [labelsFilter, labels, query, setQuery])
+        updateQuery
+    ), [labelsFilter, labels, updateQuery])
 
     function handleFilter(values: ObjectElement[]): ObjectElement[] {
         return values
