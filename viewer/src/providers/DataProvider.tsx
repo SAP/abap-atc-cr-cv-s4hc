@@ -1,9 +1,10 @@
 import { IllustratedMessage, MultiComboBoxPropTypes, ResponsivePopoverDomRef, SelectPropTypes, ValueState } from "@ui5/webcomponents-react";
 import { useI18nBundle } from "@ui5/webcomponents-react-base";
-import { Context, PropsWithChildren, createContext, createRef, useEffect, useMemo, useState } from "react";
+import { Context, PropsWithChildren, createContext, useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { BundleID } from "..";
 import { FilterProvider } from "./FilterProvider";
+import { useUpdateSearchParams } from "../hooks/useUpdateSearchParams";
 
 import PageBar from "../components/PageBar";
 import PageFilter from "../components/PageFilter";
@@ -217,7 +218,8 @@ export function loadFile(filename: string): ObjectElement[] | null {
 export function DataProvider({ children }: PropsWithChildren) {
     const i18nBundle = useI18nBundle(BundleID);
 
-    const [query, setQuery] = useSearchParams();
+    const [query] = useSearchParams();
+    const updateQuery = useUpdateSearchParams();
 
     const defaultProduct = "s4private";
     const defaultRelease = "Latest";
@@ -226,24 +228,28 @@ export function DataProvider({ children }: PropsWithChildren) {
     const [classicAPIs] = useState<ObjectElement[] | null>(loadFile("objectClassifications_SAP.json"));
 
     // compatibility with old file names
-    const version = query.get("version");
-    if (version) {
+    const [legacyVersion] = useState(() => {
+        const version = query.get("version");
+        if (!version) {
+            return undefined;
+        }
         for (const product in Files) {
             const productKey = product as keyof typeof Files;
             for (const release of Files[productKey] as ABAPRelease[]) {
                 if (release.filename === version) {
-                    query.set("product", product);
-                    query.set("release", release.release);
-                    break;
+                    return { product, release: release.release };
                 }
             }
         }
-        query.delete("version");
-        setQuery(query);
-    }
+        return undefined;
+    });
 
-    const [product, setProduct] = useState<string>(query.get("product") || defaultProduct);
-    const [release, setRelease] = useState<string>(query.get("release") || defaultRelease);
+    useEffect(() => {
+        updateQuery(params => params.delete("version"));
+    }, [updateQuery]);
+
+    const [product, setProduct] = useState<string>(legacyVersion?.product || query.get("product") || defaultProduct);
+    const [release, setRelease] = useState<string>(legacyVersion?.release || query.get("release") || defaultRelease);
     const [partnerAPIs, setPartnerAPIs] = useState<string[]>(query.get("partnerNamespaces")?.split(",") ?? []);
     const [fileContent, setFileContent] = useState<ObjectElement[] | null>(null);
 
@@ -283,26 +289,26 @@ export function DataProvider({ children }: PropsWithChildren) {
     }, [availablePartnerNamespaces, partnerAPIs])
 
     useEffect(() => {
-        if (product === defaultProduct) {
-            query.delete("product");
-        } else {
-            query.set("product", product);
-        }
-        if (release === defaultRelease) {
-            query.delete("release");
-        } else {
-            query.set("release", release);
-        }
+        updateQuery(params => {
+            if (product === defaultProduct) {
+                params.delete("product");
+            } else {
+                params.set("product", product);
+            }
+            if (release === defaultRelease) {
+                params.delete("release");
+            } else {
+                params.set("release", release);
+            }
 
-        const partnerAPIsString = partnerAPIs.join(",");
-        if (partnerAPIs.length === 0 || partnerAPIsString === defaultPartnerAPIs) {
-            query.delete("partnerNamespaces");
-        } else {
-            query.set("partnerNamespaces", partnerAPIsString);
-        }
-
-        setQuery(query);
-    }, [product, release, partnerAPIs, query, setQuery]);
+            const partnerAPIsString = partnerAPIs.join(",");
+            if (partnerAPIs.length === 0 || partnerAPIsString === defaultPartnerAPIs) {
+                params.delete("partnerNamespaces");
+            } else {
+                params.set("partnerNamespaces", partnerAPIsString);
+            }
+        });
+    }, [product, release, partnerAPIs, updateQuery]);
 
     useEffect(() => {
         if (product === "partnerOnly") {
@@ -353,7 +359,7 @@ export function DataProvider({ children }: PropsWithChildren) {
         event.preventDefault();
     }
 
-    const themeRef = createRef<ResponsivePopoverDomRef>();
+    const themeRef = useRef<ResponsivePopoverDomRef>(null);
     return (
         <DataContext.Provider value={{
             fileContent: fileContent,
