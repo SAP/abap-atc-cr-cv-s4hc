@@ -1,0 +1,1 @@
+import{H as e,d as t,t as n}from"./index-CqtlpYOQ.js";import r from"./sapIllus-Dialog-NoActivities-Beg87tOh.js";import i from"./sapIllus-Scene-NoActivities-DFJnnDNF.js";import a from"./sapIllus-Spot-NoActivities-7uCjePVP.js";n(`NoActivities`,{dialogSvg:r,sceneSvg:i,spotSvg:a,dotSvg:a,title:e,subtitle:t,set:`fiori`,collection:`V4`});var o=`NoActivities`;export{o as default};

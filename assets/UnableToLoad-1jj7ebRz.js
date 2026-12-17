@@ -1,0 +1,1 @@
+import{O as e,at as t,t as n}from"./index-CqtlpYOQ.js";import r from"./sapIllus-Dialog-UnableToLoad-BEl3gzDo.js";import i from"./sapIllus-Scene-UnableToLoad-CH0sH6SC.js";import a from"./sapIllus-Spot-UnableToLoad-BVPUAJ2Z.js";n(`UnableToLoad`,{dialogSvg:r,sceneSvg:i,spotSvg:a,dotSvg:a,title:t,subtitle:e,set:`fiori`,collection:`V4`});var o=`UnableToLoad`;export{o as default};
