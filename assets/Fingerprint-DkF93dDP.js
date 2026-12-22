@@ -1,1 +1,0 @@
-import{t as e}from"./index-CqtlpYOQ.js";import t from"./tnt-Dialog-Fingerprint-DWX-010i.js";import n from"./tnt-Scene-Fingerprint-DFCbvgH-.js";import r from"./tnt-Spot-Fingerprint-DFqsQd1-.js";import i from"./tnt-Dot-Fingerprint-BrFE3XIQ.js";e(`Fingerprint`,{dialogSvg:t,sceneSvg:n,spotSvg:r,dotSvg:i,set:`tnt`,collection:`V5/HC`});var a=`tnt/Fingerprint`;export{a as default};

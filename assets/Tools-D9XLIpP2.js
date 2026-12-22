@@ -1,1 +1,0 @@
-import{t as e}from"./index-CqtlpYOQ.js";import t from"./tnt-Dialog-Tools-C9BNZ6X3.js";import n from"./tnt-Scene-Tools-IKANiT31.js";import r from"./tnt-Spot-Tools-DEna08OI.js";e(`Tools`,{dialogSvg:t,sceneSvg:n,spotSvg:r,dotSvg:r,set:`tnt`,collection:`V4`});var i=`tnt/Tools`;export{i as default};

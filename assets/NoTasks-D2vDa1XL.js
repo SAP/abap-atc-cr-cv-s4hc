@@ -1,1 +1,0 @@
-import{Q as e,t,x as n}from"./index-CqtlpYOQ.js";import r from"./sapIllus-Dialog-NoTasks-C55zx9n7.js";import i from"./sapIllus-Scene-NoTasks-BKgaqE1P.js";import a from"./sapIllus-Spot-NoTasks-CN7QUX-i.js";t(`NoTasks`,{dialogSvg:r,sceneSvg:i,spotSvg:a,dotSvg:a,title:e,subtitle:n,set:`fiori`,collection:`V4`});var o=`NoTasks`;export{o as default};

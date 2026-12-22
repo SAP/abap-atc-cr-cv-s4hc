@@ -1,1 +1,0 @@
-import{X as e,t,y as n}from"./index-CqtlpYOQ.js";import r from"./sapIllus-Dialog-NoSavedItems-DHjxICCM.js";import i from"./sapIllus-Scene-NoSavedItems-DKYYwTLq.js";import a from"./sapIllus-Spot-NoSavedItems-O5bZBKLz.js";t(`NoSavedItems`,{dialogSvg:r,sceneSvg:i,spotSvg:a,dotSvg:a,title:e,subtitle:n,set:`fiori`,collection:`V4`});var o=`NoSavedItems`;export{o as default};

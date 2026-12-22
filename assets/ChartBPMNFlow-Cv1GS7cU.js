@@ -1,1 +1,0 @@
-import{t as e}from"./index-CqtlpYOQ.js";import t from"./tnt-Dialog-ChartBPMNFlow-COOUFGbK.js";import n from"./tnt-Scene-ChartBPMNFlow-DsIdAVwI.js";import r from"./tnt-Spot-ChartBPMNFlow-QkgqAZlI.js";e(`ChartBPMNFlow`,{dialogSvg:t,sceneSvg:n,spotSvg:r,dotSvg:r,set:`tnt`,collection:`V4`});var i=`tnt/ChartBPMNFlow`;export{i as default};

@@ -1,0 +1,1 @@
+import{t as e}from"./index-DuJatmdv.js";import t from"./tnt-Dialog-ChartGantt-BqcKcWsz.js";import n from"./tnt-Scene-ChartGantt-CQ-AJY5c.js";import r from"./tnt-Spot-ChartGantt-B4OXFPy-.js";e(`ChartGantt`,{dialogSvg:t,sceneSvg:n,spotSvg:r,dotSvg:r,set:`tnt`,collection:`V4`});var i=`tnt/ChartGantt`;export{i as default};

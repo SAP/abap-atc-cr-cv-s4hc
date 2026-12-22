@@ -1,1 +1,0 @@
-import{J as e,_ as t,t as n}from"./index-CqtlpYOQ.js";import r from"./sapIllus-Dialog-NoMail-Cw0Xg_QV.js";import i from"./sapIllus-Scene-NoMail-snqLsu19.js";import a from"./sapIllus-Spot-NoMail-CBGFHbid.js";n(`NoMail`,{dialogSvg:r,sceneSvg:i,spotSvg:a,dotSvg:a,title:e,subtitle:t,set:`fiori`,collection:`V4`});var o=`NoMail`;export{o as default};

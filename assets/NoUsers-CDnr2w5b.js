@@ -1,1 +1,0 @@
-import{t as e}from"./index-CqtlpYOQ.js";import t from"./tnt-Dialog-NoUsers-D5ybcKuR.js";import n from"./tnt-Scene-NoUsers-C8qmNWgb.js";import r from"./tnt-Spot-NoUsers-X8fNkvyc.js";e(`NoUsers`,{dialogSvg:t,sceneSvg:n,spotSvg:r,dotSvg:r,set:`tnt`,collection:`V4`});var i=`tnt/NoUsers`;export{i as default};

@@ -1,1 +1,0 @@
-import{K as e,h as t,t as n}from"./index-CqtlpYOQ.js";import r from"./sapIllus-Dialog-NoEntries-Dl0uPNU2.js";import i from"./sapIllus-Scene-NoEntries-C6bqVp2U.js";import a from"./sapIllus-Spot-NoEntries-es0kf388.js";n(`NoEntries`,{dialogSvg:r,sceneSvg:i,spotSvg:a,dotSvg:a,title:e,subtitle:t,set:`fiori`,collection:`V4`});var o=`NoEntries`;export{o as default};

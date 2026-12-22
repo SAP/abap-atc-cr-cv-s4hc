@@ -1,1 +1,0 @@
-import{t as e}from"./index-CqtlpYOQ.js";import t from"./tnt-Dialog-Settings-Bi7NUCeZ.js";import n from"./tnt-Scene-Settings-BLkdxe-K.js";import r from"./tnt-Spot-Settings-YG2HYnyO.js";import i from"./tnt-Dot-Settings-DZYbUQlf.js";e(`Settings`,{dialogSvg:t,sceneSvg:n,spotSvg:r,dotSvg:i,set:`tnt`,collection:`V5/HC`});var a=`tnt/Settings`;export{a as default};
